@@ -1,0 +1,5 @@
+{
+  "name": "Bilsem Academic Simulator",
+  "description": "A statistical simulation and visualization of the 2-stage academic selection process (BİLSEM model) analyzing precision and recall for Gifted and Genius students.",
+  "requestFramePermissions": []
+}
