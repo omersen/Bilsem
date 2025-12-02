@@ -1,3 +1,4 @@
+
 import { Student, StudentType, SimulationConfig } from '../types';
 import { randomNormal } from '../utils/math';
 
@@ -66,11 +67,25 @@ export class SimulationEngine {
 
     students.forEach(s => {
       const zIq = (s.trueIq - 100) / 15;
+      
+      // Stage 1 Score
       const zError = randomNormal(0, 1);
       const zScoreObs = (r * zIq) + (errorWeight * zError);
-      
-      // Convert back to a scale similar to IQ for intuition (optional, but good for debugging)
       s.observationScore = (zScoreObs * 15) + 100;
+
+      // Stage 2 Score (Simulated for Viz) - approx r=0.7
+      const r2 = 0.7;
+      const ew2 = Math.sqrt(1 - r2 * r2);
+      const zError2 = randomNormal(0, 1);
+      const zScore2 = (r2 * zIq) + (ew2 * zError2);
+      s.stage2Score = (zScore2 * 15) + 100;
+
+      // Stage 3 Score (Simulated for Viz) - approx r=0.9
+      const r3 = 0.9;
+      const ew3 = Math.sqrt(1 - r3 * r3);
+      const zError3 = randomNormal(0, 1);
+      const zScore3 = (r3 * zIq) + (ew3 * zError3);
+      s.stage3Score = (zScore3 * 15) + 100;
     });
 
     // Apply Quota (Top N%)

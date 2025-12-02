@@ -1,7 +1,8 @@
+
 export enum StudentType {
   NORMAL = 'Normal',
-  GIFTED = 'Üstün (%2)', // Approx IQ 130+
-  GENIUS = 'Dahi (%0.1)' // Approx IQ 145+
+  GIFTED = 'Üstün', // Dynamic prevalence
+  GENIUS = 'Dahi'   // Dynamic prevalence
 }
 
 export enum SimulationStage {
@@ -15,6 +16,8 @@ export interface Student {
   id: number;
   trueIq: number;
   observationScore: number; // Noisy score for stage 1
+  stage2Score?: number; // Added for visualization
+  stage3Score?: number; // Added for visualization
   type: StudentType;
   
   // Status flags
